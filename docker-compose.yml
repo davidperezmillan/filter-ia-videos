@@ -1,0 +1,10 @@
+services:
+  periodic-python:
+    build: .
+    container_name: filter_ia_videos
+    restart: unless-stopped
+    environment:
+      - VIDEO_DIR=${VIDEO_DIR}
+    volumes:
+      - ${VIDEO_DIR}:/app/videos
+
